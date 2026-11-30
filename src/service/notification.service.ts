@@ -83,7 +83,7 @@ export const scheduleHabitReminder = async (
 
 
 
-//cancel shedu
+//canc
 export const cancelHabitReminder = async (ids: string[]) => {
   for (const id of ids) {
     await Notifications.cancelScheduledNotificationAsync(id)
