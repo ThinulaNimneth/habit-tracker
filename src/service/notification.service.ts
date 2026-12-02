@@ -15,11 +15,19 @@ Notifications.setNotificationHandler({
 
 //android chnel app strt
 export const setupNotificationChannel = async () => {
-  if (Platform.OS === "android") {
+  if (Platform.OS !== "android") return 
+  try {
     await Notifications.setNotificationChannelAsync("habits", {
       name: "Habit reminders",
-      importance: Notifications.AndroidImportance.HIGH
+      importance: Notifications.AndroidImportance.HIGH,
+      
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: "#0F766E",
+      sound: "default"
     })
+  } catch (err) {
+    
+    console.log("Notification channel setup skipped:", err)
   }
 }
 

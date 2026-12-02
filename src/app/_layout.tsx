@@ -10,8 +10,8 @@ import { SafeAreaView } from "react-native-safe-area-context"
 
 const RootLayout = () => {
   useEffect(() => {
-    setupNotificationChannel() //android notify 
-  }, [])
+  setupNotificationChannel().catch(() => {})
+}, [])
 
   return (
     <LoaderProvider>
