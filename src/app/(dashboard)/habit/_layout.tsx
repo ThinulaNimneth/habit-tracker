@@ -1,13 +1,20 @@
 import { Stack } from "expo-router"
 
 
-
 const HabitLayout = () => {
   return (
-    <Stack screenOptions={{ headerTintColor: "#0F766E" }}>
-      <Stack.Screen name="index" options={{ title: "My Habits" }} />
-      <Stack.Screen name="form" options={{ title: "Habit" }} />
-      <Stack.Screen name="[id]" options={{ title: "Details" }} />
+    <Stack
+      screenOptions={{
+        headerTintColor: "#6C63FF", 
+        headerStyle: { backgroundColor: "#F7F7FC" }, 
+        headerShadowVisible: false, 
+        headerTitle: "", 
+        contentStyle: { backgroundColor: "#F7F7FC" },
+      }}
+    >
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="form" />
+      <Stack.Screen name="[id]" />
     </Stack>
   )
 }

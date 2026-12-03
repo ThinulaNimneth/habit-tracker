@@ -6,18 +6,16 @@ import { Slot } from "expo-router"
 import { useEffect } from "react"
 import { SafeAreaView } from "react-native-safe-area-context"
 
-
-
 const RootLayout = () => {
   useEffect(() => {
-  setupNotificationChannel().catch(() => {})
-}, [])
+    setupNotificationChannel().catch(() => {})
+  }, [])
 
   return (
     <LoaderProvider>
       <AuthProvider>
         <HabitProvider>
-          <SafeAreaView className="flex-1 bg-stone-100">
+          <SafeAreaView className="flex-1 bg-[#F7F7FC]">
             <Slot />
           </SafeAreaView>
         </HabitProvider>

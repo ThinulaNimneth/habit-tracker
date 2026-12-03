@@ -13,13 +13,35 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png"
       },
       "package": "com.nimneth.habittracker",
-      "permissions": ["android.permission.POST_NOTIFICATIONS"]
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS"
+      ]
     },
     "plugins": [
       "expo-router",
       "expo-notifications",
-      ["expo-splash-screen", { "backgroundColor": "#0F766E", "image": "./assets/images/splash-icon.png", "imageWidth": 160 }]
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0F766E",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 160
+        }
+      ]
     ],
-    "experiments": { "typedRoutes": true, "reactCompiler": true }
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "b78b68ae-e261-4a14-a1ca-fc784c444b42"
+      }
+    }
   }
 }

@@ -11,7 +11,7 @@ const IndexScreen = () => {
   if (loading) {
     return (
       <View className="flex-1 justify-center items-center bg-gray-50">
-        <ActivityIndicator size={"large"} color={"#0F766E"} />
+        <ActivityIndicator size={"large"} color={"#6C63FF"} />
       </View>
     )
   }

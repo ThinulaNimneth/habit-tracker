@@ -7,27 +7,36 @@ interface Props {
   variant?: "primary" | "danger" | "outline"
 }
 
-
-
-const PrimaryButton = ({ title, onPress, disabled, variant = "primary" }: Props) => {
-  const bg =
+const PrimaryButton = ({
+  title,
+  onPress,
+  disabled,
+  variant = "primary",
+}: Props) => {
+  const background =
     variant === "primary"
-      ? "bg-teal-700"
+      ? "bg-[#6C63FF]"
       : variant === "danger"
-        ? "bg-red-600"
-        : "bg-white border border-teal-700"
-  const text = variant === "outline" ? "text-teal-700" : "text-white"
+        ? "bg-[#FF5D70]"
+        : "bg-white border-2 border-[#6C63FF]"
+
+  const textColor =
+    variant === "outline" ? "text-[#6C63FF]" : "text-white"
+
   return (
     <TouchableOpacity
+      activeOpacity={0.8}
       onPress={onPress}
       disabled={disabled}
-      className={`${bg} rounded-2xl py-4 items-center ${disabled ? "opacity-50" : ""}`}
+      className={`${background} rounded-2xl py-4 items-center justify-center ${
+        disabled ? "opacity-50" : ""
+      }`}
     >
-      <Text className={`${text} text-base font-bold`}>{title}</Text>
+      <Text className={`${textColor} text-base font-bold`}>
+        {title}
+      </Text>
     </TouchableOpacity>
   )
 }
-
-
 
 export default PrimaryButton

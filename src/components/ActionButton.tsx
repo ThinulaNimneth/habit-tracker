@@ -11,14 +11,19 @@ interface Props {
   size?: number
 }
 
-
-
-const ActionButton = ({ onPress, icon, size = 28, color = "#0F766E" }: Props) => (
+const ActionButton = ({
+  onPress,
+  icon,
+  size = 28,
+  color = "#6C63FF",
+}: Props) => (
   <TouchableOpacity onPress={onPress} hitSlop={10}>
-    <MaterialIcons name={icon} color={color} size={size} />
+    <MaterialIcons
+      name={icon}
+      color={color}
+      size={size}
+    />
   </TouchableOpacity>
 )
-
-
 
 export default ActionButton

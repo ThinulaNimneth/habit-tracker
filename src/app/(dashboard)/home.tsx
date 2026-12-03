@@ -7,22 +7,33 @@ import { isScheduledOn, todayStr } from "@/utils/date"
 import MaterialIcons from "@react-native-vector-icons/material-icons"
 import { useRouter } from "expo-router"
 import { useCallback, useMemo } from "react"
-import { ActivityIndicator, Alert, FlatList, Text, TouchableOpacity, View } from "react-native"
+import {
+  ActivityIndicator,
+  Alert,
+  FlatList,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native"
 
-//shedule today..
 const HomeScreen = () => {
   const router = useRouter()
+
   const { user } = useAuth()
+
   const { habits, loading, error, refresh, toggleDone } = useHabits()
 
-  //done hbits
+  // only hbit scedule today
   const todayHabits = useMemo(
     () => habits.filter((h) => isScheduledOn(h, new Date())),
     [habits]
   )
-  const doneCount = todayHabits.filter((h) => h.completedDates.includes(todayStr())).length
 
-  //stble callback
+  const doneCount = todayHabits.filter((h) =>
+    h.completedDates.includes(todayStr())
+  ).length
+
+  // stble call back
   const handleToggle = useCallback(
     async (habit: Habit) => {
       try {
@@ -33,56 +44,174 @@ const HomeScreen = () => {
     },
     [toggleDone]
   )
-  const handleOpen = useCallback((habit: Habit) => router.push(`/habit/${habit.id}`), [router])
 
-  const dateText = new Date().toLocaleDateString("en-GB", {
+  const handleOpen = useCallback(
+    (habit: Habit) => router.push(`/habit/${habit.id}`),
+    [router]
+  )
+
+  const dateText = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     day: "numeric",
-    month: "short"
+    month: "long",
   })
 
+  const firstName = user?.displayName?.split(" ")[0]
+
   return (
-    <View className="flex-1 px-5 pt-4">
-      <Text className="text-gray-500">{dateText}</Text>
-      <Text className="text-3xl font-bold mb-3">
-        Hi{user?.displayName ? `, ${user.displayName}` : ""}
-      </Text>
+    <View className="flex-1 bg-[#F7F7FC]">
 
-      <ProgressCard done={doneCount} total={todayHabits.length} />
+      <FlatList
+        data={todayHabits}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <HabitCard
+            habit={item}
+            onToggle={handleToggle}
+            onPress={handleOpen}
+          />
+        )}
+        ListHeaderComponent={
+          <View>
 
-      {error && (
-        <TouchableOpacity onPress={refresh} className="bg-red-100 rounded-xl p-3 mb-3">
-          <Text className="text-red-700">{error} (tap to retry)</Text>
-        </TouchableOpacity>
-      )}
+            {/* Welcome header */}
+            <View className="flex-row justify-between items-center mb-6">
 
-      {loading && habits.length === 0 ? (
-        <ActivityIndicator size="large" color="#0F766E" className="mt-10" />
-      ) : (
-        <FlatList
-          data={todayHabits}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
-            <HabitCard habit={item} onToggle={handleToggle} onPress={handleOpen} />
-          )}
-          refreshing={loading}
-          onRefresh={refresh} 
-          ListEmptyComponent={
-            <Text className="text-center text-gray-500 mt-10">
-              No habits for today. Tap + to add one.
-            </Text>
-          }
-          contentContainerStyle={{ paddingBottom: 100 }}
-        />
-      )}
+              <View>
+                <Text className="text-[#9999AD] text-sm font-medium">
+                  {dateText}
+                </Text>
 
-      {/* floating add button */}
+                <Text className="text-[#25253B] text-3xl font-bold mt-1">
+                  Hello, {firstName || "there"}!
+                </Text>
+
+                <Text className="text-[#9999AD] text-sm mt-1">
+                  Let's make today count.
+                </Text>
+              </View>
+
+              <TouchableOpacity
+                onPress={() => router.push("/profile")}
+                className="w-12 h-12 bg-[#EAE8FF] rounded-2xl items-center justify-center"
+              >
+                <MaterialIcons
+                  name="person"
+                  size={26}
+                  color="#6C63FF"
+                />
+              </TouchableOpacity>
+
+            </View>
+
+            {/* Daily progress */}
+            <ProgressCard
+              done={doneCount}
+              total={todayHabits.length}
+            />
+
+            {/* Section heading */}
+            <View className="flex-row justify-between items-center mb-4">
+
+              <View>
+                <Text className="text-[#25253B] text-xl font-bold">
+                  Today's Habits
+                </Text>
+
+                <Text className="text-[#9999AD] text-xs mt-1">
+                  Small steps, big changes.
+                </Text>
+              </View>
+
+              <TouchableOpacity
+                onPress={() => router.push("/habit")}
+              >
+                <Text className="text-[#6C63FF] font-bold text-sm">
+                  View all
+                </Text>
+              </TouchableOpacity>
+
+            </View>
+
+            {error && (
+              <TouchableOpacity
+                onPress={refresh}
+                className="bg-red-100 rounded-2xl p-3 mb-4"
+              >
+                <Text className="text-red-700">
+                  {error}. Tap to retry.
+                </Text>
+              </TouchableOpacity>
+            )}
+
+            {loading && habits.length === 0 && (
+              <ActivityIndicator
+                size="large"
+                color="#6C63FF"
+                className="mt-8"
+              />
+            )}
+
+          </View>
+        }
+        
+        ListEmptyComponent={
+          !loading ? (
+            <View className="bg-white rounded-3xl p-7 items-center mt-2">
+
+              <View className="w-16 h-16 bg-[#F0EFFF] rounded-full items-center justify-center mb-4">
+                <MaterialIcons
+                  name="check-circle-outline"
+                  size={34}
+                  color="#6C63FF"
+                />
+              </View>
+
+              <Text className="text-[#25253B] text-lg font-bold">
+                No habits yet!
+              </Text>
+
+              <Text className="text-[#9999AD] text-sm text-center mt-2">
+                Start building a better routine by adding your first habit.
+              </Text>
+
+              <TouchableOpacity
+                onPress={() => router.push("/habit/form")}
+                className="bg-[#6C63FF] px-6 py-3 rounded-xl mt-5"
+              >
+                <Text className="text-white font-bold">
+                  Create your first habit
+                </Text>
+              </TouchableOpacity>
+
+            </View>
+          ) : undefined
+        }
+        contentContainerStyle={{
+          paddingHorizontal: 20,
+          paddingTop: 18,
+          paddingBottom: 110,
+        }}
+        refreshing={loading}
+        onRefresh={refresh}
+        showsVerticalScrollIndicator={false}
+      />
+
+      {/* Floating add button */}
       <TouchableOpacity
+        activeOpacity={0.85}
         onPress={() => router.push("/habit/form")}
-        className="absolute right-5 bottom-5 w-14 h-14 rounded-full bg-teal-700 items-center justify-center"
+        className="absolute right-6 bottom-6 w-16 h-16 rounded-2xl bg-[#6C63FF] items-center justify-center"
+        style={{
+          elevation: 8,
+          shadowColor: "#6C63FF",
+          shadowOpacity: 0.3,
+          shadowRadius: 10,
+        }}
       >
-        <MaterialIcons name="add" size={30} color="#fff" />
+        <MaterialIcons name="add" size={32} color="#FFFFFF" />
       </TouchableOpacity>
+
     </View>
   )
 }
