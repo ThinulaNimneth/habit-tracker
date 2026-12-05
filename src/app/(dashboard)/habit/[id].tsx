@@ -9,7 +9,7 @@ import {
 } from "@/utils/date"
 import MaterialIcons from "@react-native-vector-icons/material-icons"
 import { useLocalSearchParams, useRouter } from "expo-router"
-import { Alert, ScrollView, Text, View } from "react-native"
+import { Alert, ScrollView, Text, TouchableOpacity, View } from "react-native"
 
 const HabitDetailScreen = () => {
   const router = useRouter()
@@ -69,6 +69,16 @@ const HabitDetailScreen = () => {
       }}
       showsVerticalScrollIndicator={false}
     >
+
+      {/* Back button */}
+      <TouchableOpacity
+        onPress={() => router.back()}
+        className="w-11 h-11 bg-white rounded-2xl items-center justify-center mb-5"
+      >
+        <MaterialIcons name="arrow-back" size={24} color="#6C63FF" />
+      </TouchableOpacity>
+
+
 
       {/* Habit header */}
       <View className="bg-[#6C63FF] rounded-[28px] p-6 mb-5">

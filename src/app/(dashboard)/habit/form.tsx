@@ -85,7 +85,16 @@ const HabitFormScreen = () => {
       }}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
+
     >
+            {/* Back button */}
+      <TouchableOpacity
+        onPress={() => router.back()}
+        className="w-11 h-11 bg-white rounded-2xl items-center justify-center mb-5"
+      >
+        <MaterialIcons name="arrow-back" size={24} color="#6C63FF" />
+      </TouchableOpacity>
+
 
       {/* Header */}
       <View className="mb-7">

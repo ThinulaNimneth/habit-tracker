@@ -58,4 +58,4 @@ Join our community of developers creating universal apps.
 
 
 ## Download
-Android APK: https://github.com/YOUR-USERNAME/YOUR-REPO/releases/tag/v1.0.0
+Android APK: https://github.com/YOUR-USERNAME/YOUR-REPO/releases/tag/v1.0.1
