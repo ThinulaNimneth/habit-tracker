@@ -1,61 +1,101 @@
-# Welcome to your Expo app 👋
+# Habit Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## About the project
 
-## Get started
+Habit Tracker is a mobile application I developed for the  Advanced Mobile Developer coursework. The app helps users create and manage personal habits and keep track of their daily progress.
 
-1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+## Main features
 
-2. Start the app
+* User registration and login
+* Firebase Authentication
+* Add, view, edit and delete habits 
+* Mark habits as completed and track progress
+* View habit statistics and streak information
+* Set local reminders for habits
+* Tab and stack navigation
 
-   ```bash
-   npx expo start
-   ```
+## Technologies used
 
-In the output, you'll find options to open the app in a
+* React Native
+* Expo
+* TypeScript
+* Firebase Authentication
+* Cloud Firestore
+* React Context API for shared application state
+* AsyncStorage for authentication persistence
+* Expo Notifications
+* Tailwind CSS
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Screens and navigation
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+The application includes authentication screens and the main app screens:
 
-## Get a fresh project
+* Login – sign in to an existing account
+* Register – create a new account
+* Home – view a summary of habits and progress
+* Habits – view and manage the habit list
+* Habit form – add a new habit or edit an existing one
+* Habit details – view an individual habit
+* Statistics – view progress information
+* Profile – view account details and log out
 
-When you're ready, run:
+## Requirements
 
-```bash
-npm run reset-project
-```
+Before running the project, install:
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+* Node.js 
+* npm
+* code editor
+* ExpoGo for  testing
 
-### Other setup steps
+## Setup and run the project
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+1. Clone or download this repository.
+  
+2. Open the project folder in a terminal.
+  
+3. Install the project packages:
+  
+      npm install
+  
+4. Configure Firebase as explained below.
+  
+5. Start the Expo development server:
+  
+      npx expo start
+  
+6. Follow the instructions shown in the terminal to open the app on a device or emulator.
+  
 
-## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
+## Project structure
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+    src/
+      app/
+        (auth)/             # Login and registration screens
+        (dashboard)/        # Main app screens and habit routes
+      components/           # Reusable UI components
+      context/               # Authentication, habits and loader state
+      hooks/                 # Custom React hooks
+      service/               # Firebase, authentication, habit and notification services
+      types/                 # TypeScript types
+      utils/                 # Date and helper functions
+    
+    firestore.rules           # Firestore security rules
+    app.json                  # Expo app configuration
+    eas.json                  # EAS Build configuration
 
-## Join the community
+## Android APK
 
-Join our community of developers creating universal apps.
+The Android APK was built using EAS Build . I installed the generated APK on an Android phone and tested the app, including the login flow.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Download / install page:
 
+[Habit Tracker – Android APK build](https://expo.dev/accounts/nimnethnetwork/projects/habit-tracker/builds/cb2b0290-c87a-439e-98b8-2a7ef1d837ef)
+
+Open the link on an Android phone, download the APK  and install it.
 
 
 ## Download
-Android APK: https://github.com/YOUR-USERNAME/YOUR-REPO/releases/tag/v1.0.1
+Android APK: https://expo.dev/accounts/nimnethnetwork/projects/habit-tracker/builds/cb2b0290-c87a-439e-98b8-2a7ef1d837ef
